@@ -238,6 +238,596 @@
             color: #7c2d12; 
         }
 
+    /* MKM-MERGE-001: Item themes from 66 */
+    /* =========================================
+           🔥 ตึงจัด Luxury Effect (Premium Gold Bezel)
+           ========================================= */
+
+        /* 1. ออร่าแสงสีทองพรีเมี่ยมหมุนวน (Premium Gold Spin) */
+        @keyframes tungstenSpinner {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 2. ออร่าแสงวูบวาบด้านหลัง (Pulsing Glow) - ยังคงไว้เหมือนเดิม */
+        @keyframes tungstenGlow {
+            0% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.7); }
+            50% { box-shadow: 0 0 25px rgba(251, 191, 36, 1), 0 0 10px rgba(249, 115, 22, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.7); }
+        }
+
+        /* คลาสหลักสำหรับหุ้มรูปโปรไฟล์ตึงจัด */
+        .tungjad-avatar-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* วงแหวนประกายแสงด้านหลังสไตล์กรอบทองพรีเมี่ยม (Metallic Bezel) */
+        .tungjad-avatar-container::before {
+            content: '';
+            position: absolute;
+            inset: -9px; /* 🌟 ขยายขนาดวงแหวนให้หนาขึ้นเหมือนรูปตัวอย่าง */
+            border-radius: 9999px;
+            
+            /* 🌟 แก้ไข: ใช้ Conic Gradient ไล่ระดับสีทองพรีเมี่ยม (Deep Gold -> White Gold) 
+               เพื่อจำลองมิติของขอบโลหะทอง */
+            background: conic-gradient(
+                from 0deg,
+                #5e4a26 0%,   /* Deep Shadow */
+                #d4b069 15%,  /* Mid Tone */
+                #fffad9 25%,  /* Highlight */
+                #d4b069 35%,  /* Mid Tone */
+                #5e4a26 50%,  /* Deep Shadow */
+                #d4b069 65%,  /* Mid Tone */
+                #fffad9 75%,  /* Highlight */
+                #d4b069 85%,  /* Mid Tone */
+                #5e4a26 100%  /* Deep Shadow */
+            );
+            
+            animation: tungstenSpinner 4s linear infinite; /* หมุนช้าลงนิดนึงเพื่อให้ดูหรูหรา */
+            z-index: -1;
+            opacity: 1; /* ทำให้ชัดเจน ไม่ต้องเบลอ */
+        }
+
+        /* เปลี่ยนสีขอบของการ์ด/ขอบรูปเดิมให้เป็นสีทอง และเพิ่มออร่าวูบวาบด้านหลัง */
+        .tungjad-avatar {
+            border-color: #fffad9 !important; /* White Gold Highlight */
+            animation: tungstenGlow 2s infinite ease-in-out;
+        }
+		
+		/* =========================================
+           ❄️ ตึงจัด อันดับ 2 (Premium Silver Bezel)
+           ========================================= */
+        @keyframes tungstenGlowSilver {
+            0% { box-shadow: 0 0 10px rgba(156, 163, 175, 0.7); }
+            50% { box-shadow: 0 0 25px rgba(209, 213, 219, 1), 0 0 10px rgba(107, 114, 128, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(156, 163, 175, 0.7); }
+        }
+        .tungjad-avatar-container-silver { position: relative; z-index: 10; }
+        .tungjad-avatar-container-silver::before {
+            content: ''; position: absolute; inset: -9px; border-radius: 9999px;
+            background: conic-gradient(
+                from 0deg,
+                #4b5563 0%,   /* Deep Shadow */
+                #9ca3af 15%,  /* Mid Tone */
+                #ffffff 25%,  /* Highlight */
+                #9ca3af 35%,  /* Mid Tone */
+                #4b5563 50%,  /* Deep Shadow */
+                #9ca3af 65%,  /* Mid Tone */
+                #ffffff 75%,  /* Highlight */
+                #9ca3af 85%,  /* Mid Tone */
+                #4b5563 100%  /* Deep Shadow */
+            );
+            animation: tungstenSpinner 4s linear infinite;
+            z-index: -1; opacity: 1;
+        }
+        .tungjad-avatar-silver {
+            border-color: #ffffff !important;
+            animation: tungstenGlowSilver 2s infinite ease-in-out;
+        }
+
+        /* =========================================
+           🥉 ตึงจัด อันดับ 3 (Premium Bronze Bezel)
+           ========================================= */
+        @keyframes tungstenGlowBronze {
+            0% { box-shadow: 0 0 10px rgba(180, 83, 9, 0.7); }
+            50% { box-shadow: 0 0 25px rgba(217, 119, 6, 1), 0 0 10px rgba(146, 64, 14, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(180, 83, 9, 0.7); }
+        }
+        .tungjad-avatar-container-bronze { position: relative; z-index: 10; }
+        .tungjad-avatar-container-bronze::before {
+            content: ''; position: absolute; inset: -9px; border-radius: 9999px;
+            background: conic-gradient(
+                from 0deg,
+                #5f280b 0%,   /* Deep Shadow */
+                #b45309 15%,  /* Mid Tone */
+                #fef3c7 25%,  /* Highlight */
+                #b45309 35%,  /* Mid Tone */
+                #5f280b 50%,  /* Deep Shadow */
+                #b45309 65%,  /* Mid Tone */
+                #fef3c7 75%,  /* Highlight */
+                #b45309 85%,  /* Mid Tone */
+                #5f280b 100%  /* Deep Shadow */
+            );
+            animation: tungstenSpinner 4s linear infinite;
+            z-index: -1; opacity: 1;
+        }
+        .tungjad-avatar-bronze {
+            border-color: #fef3c7 !important;
+            animation: tungstenGlowBronze 2s infinite ease-in-out;
+        }
+		
+		/* =========================================
+           ⚪ ตึงจัด อันดับ 4 ขึ้นไป (Premium Pearl White Bezel)
+           ========================================= */
+        @keyframes tungstenGlowWhite {
+            0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+            50% { box-shadow: 0 0 25px rgba(255, 255, 255, 1), 0 0 10px rgba(226, 232, 240, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+        }
+        .tungjad-avatar-container-white { position: relative; z-index: 10; }
+        .tungjad-avatar-container-white::before {
+            content: ''; position: absolute; inset: -9px; border-radius: 9999px;
+            background: conic-gradient(
+                from 0deg,
+                #cbd5e1 0%,   /* Shadow */
+                #ffffff 15%,  /* Highlight */
+                #f1f5f9 25%,  /* Mid Tone */
+                #ffffff 35%,  /* Highlight */
+                #cbd5e1 50%,  /* Shadow */
+                #ffffff 65%,  /* Highlight */
+                #f1f5f9 75%,  /* Mid Tone */
+                #ffffff 85%,  /* Highlight */
+                #cbd5e1 100%  /* Shadow */
+            );
+            animation: tungstenSpinner 4s linear infinite;
+            z-index: -1; opacity: 1;
+        }
+        .tungjad-avatar-white {
+            border-color: #ffffff !important;
+            animation: tungstenGlowWhite 2s infinite ease-in-out;
+        }
+		
+		/* =========================================
+           ✨ ไอเทมแฟชั่น: เอฟเฟกต์ชื่อและกรอบใหม่
+           ========================================= */
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .text-hologram { 
+            background: linear-gradient(to right, #ff0000, #ff7f00, #facc15, #10b981, #3b82f6, #8b5cf6, #ec4899, #ff0000); 
+            background-size: 200% auto; color: #000; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            animation: shine 3s linear infinite; font-weight: 900; 
+        }
+        .text-golden { 
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); 
+            background-size: 200% auto; color: #000; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            animation: shine 3s linear infinite; font-weight: 900; 
+        }
+        
+        /* =========================================
+           ✨ ไอเทมแฟชั่น: เอฟเฟกต์ชื่อและกรอบใหม่ (อัปเกรด Aura Glow)
+           ========================================= */
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .text-hologram { 
+            background: linear-gradient(to right, #ff0000, #ff7f00, #facc15, #10b981, #3b82f6, #8b5cf6, #ec4899, #ff0000); 
+            background-size: 200% auto; color: #000; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            animation: shine 3s linear infinite; font-weight: 900; 
+        }
+        .text-golden { 
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); 
+            background-size: 200% auto; color: #000; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            animation: shine 3s linear infinite; font-weight: 900; 
+        }
+        
+        /* 🌟 เอฟเฟกต์ออร่าเรืองแสง (Aura Glow) ที่จะแผ่รังสีออกมาจากกรอบรูป */
+        @keyframes bronzeAura { 0%, 100% { box-shadow: 0 0 10px #b45309; } 50% { box-shadow: 0 0 20px #f59e0b; } }
+        @keyframes silverAura { 0%, 100% { box-shadow: 0 0 10px #94a3b8; } 50% { box-shadow: 0 0 20px #cbd5e1; } }
+        @keyframes diamondAura { 0%, 100% { box-shadow: 0 0 15px #06b6d4; } 50% { box-shadow: 0 0 35px #67e8f9; } }
+        @keyframes sakuraAura { 0%, 100% { box-shadow: 0 0 10px #f472b6; } 50% { box-shadow: 0 0 25px #fbcfe8, 0 0 45px #f9a8d4; } }
+        @keyframes thunderAura { 0%, 100% { box-shadow: 0 0 15px #4338ca; } 50% { box-shadow: 0 0 35px #818cf8, 0 0 50px #6366f1; } }
+        @keyframes aquariumAura { 0%, 100% { box-shadow: 0 0 15px #0ea5e9; } 50% { box-shadow: 0 0 35px #38bdf8; } }
+        @keyframes crystalAura { 0%, 100% { box-shadow: 0 0 15px #d946ef; } 50% { box-shadow: 0 0 35px #f0abfc; } }
+        @keyframes fireAura { 0%, 100% { box-shadow: 0 0 10px #ef4444, 0 0 20px #f59e0b; } 50% { box-shadow: 0 0 25px #ef4444, 0 0 45px #f97316; } }
+        @keyframes iceAura { 0%, 100% { box-shadow: 0 0 10px #38bdf8; } 50% { box-shadow: 0 0 25px #0ea5e9, 0 0 45px #bae6fd; } }
+        @keyframes toxicAura { 0%, 100% { box-shadow: 0 0 10px #84cc16; } 50% { box-shadow: 0 0 30px #a3e635, 0 0 45px #4ade80; } }
+        @keyframes holyAura { 0%, 100% { box-shadow: 0 0 15px #fef08a; } 50% { box-shadow: 0 0 40px #ffffff, 0 0 65px #fef08a; } }
+        @keyframes galaxyAura { 0%, 100% { box-shadow: 0 0 15px #c026d3, 0 0 20px #1e3a8a; } 50% { box-shadow: 0 0 30px #d946ef, 0 0 55px #3b82f6; } }
+        @keyframes rainbowAura { 0% { box-shadow: 0 0 20px red; filter: hue-rotate(0deg); } 50% { box-shadow: 0 0 35px lime; filter: hue-rotate(180deg); } 100% { box-shadow: 0 0 20px red; filter: hue-rotate(360deg); } }
+        @keyframes darkAura { 0%, 100% { box-shadow: 0 0 10px #4c1d95; } 50% { box-shadow: 0 0 25px #000000, 0 0 45px #4c1d95; } }
+        @keyframes cyberAura { 0%, 100% { box-shadow: 0 0 15px #ec4899; } 50% { box-shadow: 0 0 35px #06b6d4; } }
+        @keyframes natureAura { 0%, 100% { box-shadow: 0 0 15px #22c55e; } 50% { box-shadow: 0 0 35px #86efac; } }
+
+        /* การตั้งค่าวงแหวนหมุน (เส้นขอบ) 17 ธีม */
+        .frame-bronze::before { background: conic-gradient(from 0deg, #78350f, #d97706, #fef3c7, #d97706, #78350f); }
+        .frame-silver::before { background: conic-gradient(from 0deg, #475569, #94a3b8, #f8fafc, #94a3b8, #475569); }
+        .frame-gold::before { /* ใช้ default ของ container ได้เลย */ }
+        .frame-diamond::before { background: conic-gradient(from 0deg, #0891b2, #22d3ee, #cffafe, #22d3ee, #0891b2); animation-duration: 2s !important; }
+        .frame-sakura::before { background: conic-gradient(from 0deg, #db2777, #f472b6, #fce7f3, #f472b6, #db2777); animation-duration: 3s !important; }
+        .frame-blizzard::before { background: conic-gradient(from 0deg, #0284c7, #38bdf8, #e0f2fe, #38bdf8, #0284c7); animation-duration: 4s !important; }
+        .frame-thunder::before { background: conic-gradient(from 0deg, #312e81, #6366f1, #e0e7ff, #6366f1, #312e81); animation-duration: 1.5s !important; }
+        .frame-volcano::before { background: conic-gradient(from 0deg, #7f1d1d, #ef4444, #fef08a, #ef4444, #7f1d1d); animation-duration: 1.5s !important; }
+        .frame-toxic::before { background: conic-gradient(from 0deg, #14532d, #84cc16, #d9f99d, #84cc16, #14532d); animation-duration: 2s !important; }
+        .frame-aquarium::before { background: conic-gradient(from 0deg, #0369a1, #0ea5e9, #bae6fd, #0ea5e9, #0369a1); animation-duration: 3s !important; }
+        .frame-forest::before { background: conic-gradient(from 0deg, #14532d, #22c55e, #dcfce7, #22c55e, #14532d); animation-duration: 4s !important; }
+        .frame-cyber::before { background: conic-gradient(from 0deg, #ec4899, #06b6d4, #312e81, #06b6d4, #ec4899); animation-duration: 1s !important; }
+        .frame-crystal::before { background: conic-gradient(from 0deg, #701a75, #d946ef, #fae8ff, #d946ef, #701a75); animation-duration: 3s !important; }
+        .frame-dark::before { background: conic-gradient(from 0deg, #020617, #4c1d95, #1e293b, #4c1d95, #020617); animation-duration: 4s !important; }
+        .frame-holy::before { background: conic-gradient(from 0deg, #ca8a04, #fef08a, #ffffff, #fef08a, #ca8a04); animation-duration: 4s !important; }
+        .frame-galaxy::before { background: conic-gradient(from 0deg, #0f172a, #c026d3, #1e3a8a, #c026d3, #0f172a); animation-duration: 2.5s !important; }
+        .frame-rainbow::before { background: conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red); animation-duration: 3s !important; }
+        .frame-vip::before { /* Fallback for old vip frame */ }
+
+        /* เชื่อมโยงออร่าเรืองแสงเข้ากับคลาสกรอบรูป */
+        .frame-bronze { animation: bronzeAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #fcd34d !important; }
+        .frame-silver { animation: silverAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #f8fafc !important; }
+        .frame-gold, .frame-vip { border-radius: 50%; z-index: 10; }
+        .frame-diamond { animation: diamondAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #cffafe !important; }
+        .frame-sakura { animation: sakuraAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #fbcfe8 !important; }
+        .frame-blizzard { animation: iceAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #bae6fd !important; }
+        .frame-thunder { animation: thunderAura 1.5s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #c7d2fe !important; }
+        .frame-volcano { animation: fireAura 1.5s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #fde047 !important; }
+        .frame-toxic { animation: toxicAura 1.5s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #d9f99d !important; }
+        .frame-aquarium { animation: aquariumAura 3s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #bae6fd !important; }
+        .frame-forest { animation: natureAura 3s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #bbf7d0 !important; }
+        .frame-cyber { animation: cyberAura 1s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #a5f3fc !important; }
+        .frame-crystal { animation: crystalAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #f5d0fe !important; }
+        .frame-dark { animation: darkAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #8b5cf6 !important; }
+        .frame-holy { animation: holyAura 3s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #fef08a !important; }
+        .frame-galaxy { animation: galaxyAura 2s infinite alternate !important; border-radius: 50%; z-index: 10; border-color: #e879f9 !important; }
+        .frame-rainbow { animation: rainbowAura 3s linear infinite !important; border-radius: 50%; z-index: 10; border-color: #fff !important; }
+		
+		/* =========================================
+           🔠 แถบสีตาราง 17 แบบ + ลูกเล่นธรรมชาติ (Row Effects) 
+           ========================================= */
+        .row-premium-bronze { background: linear-gradient(90deg, #fffbeb, #fed7aa, #fffbeb); border-left: 4px solid #ea580c !important; }
+        .row-premium-silver { background: linear-gradient(90deg, #f8fafc, #cbd5e1, #f8fafc); border-left: 4px solid #94a3b8 !important; }
+        .row-premium-gold { background: linear-gradient(90deg, #fef9c3, #fde047, #fef9c3); border-left: 4px solid #eab308 !important; }
+        .row-premium-diamond { background: linear-gradient(90deg, #ecfeff, #a5f3fc, #ecfeff); border-left: 4px solid #06b6d4 !important; }
+        .row-premium-sakura { background: linear-gradient(90deg, #fdf2f8, #fbcfe8, #fdf2f8); border-left: 4px solid #f472b6 !important; }
+        .row-premium-blizzard { background: linear-gradient(90deg, #e0f2fe, #bae6fd, #e0f2fe); border-left: 4px solid #38bdf8 !important; }
+        .row-premium-thunder { background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b); border-left: 4px solid #818cf8 !important; }
+        .row-premium-volcano { background: linear-gradient(90deg, #450a0a, #991b1b, #ea580c); border-left: 4px solid #f97316 !important; }
+        .row-premium-toxic { background: linear-gradient(90deg, #14532d, #064e3b, #14532d); border-left: 4px solid #84cc16 !important; }
+        .row-premium-aquarium { background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #0284c7); border-left: 4px solid #0ea5e9 !important; }
+        .row-premium-forest { background: linear-gradient(90deg, #f0fdf4, #bbf7d0, #f0fdf4); border-left: 4px dashed #15803d !important; }
+        .row-premium-cyber { background: #000 !important; border-left: 4px solid #22c55e !important; }
+        .row-premium-crystal { background: linear-gradient(90deg, #fae8ff, #d8b4fe, #c026d3); border-left: 4px solid #e879f9 !important; }
+        .row-premium-dark { background: linear-gradient(90deg, #09090b, #1e1b4b, #09090b); border-left: 4px solid #4c1d95 !important; }
+        .row-premium-holy { background: linear-gradient(90deg, #fffff0, #fef08a, #fffff0); border-left: 4px solid #fbbf24 !important; }
+        .row-premium-galaxy { background: linear-gradient(90deg, #0f172a, #4c1d95, #1e3a8a); border-left: 4px solid #d946ef !important; }
+        .row-premium-rainbow { background: linear-gradient(90deg, #fecaca, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff, #fecaca); background-size: 200% auto; animation: shine 3s linear infinite; border-left: 4px solid #ec4899 !important; }
+
+        /* 🌟 ระบบบังคับสีตัวอักษรให้อ่านออกในแถบสีมืด */
+        .row-premium-thunder, .row-premium-volcano, .row-premium-toxic, .row-premium-cyber, .row-premium-crystal, .row-premium-dark, .row-premium-galaxy { color: #f8fafc !important; }
+        .row-premium-thunder .text-gray-900, .row-premium-volcano .text-gray-900, .row-premium-toxic .text-gray-900, .row-premium-cyber .text-gray-900, .row-premium-crystal .text-gray-900, .row-premium-dark .text-gray-900, .row-premium-galaxy .text-gray-900 { color: #ffffff !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .row-premium-thunder .text-gray-700, .row-premium-volcano .text-gray-700, .row-premium-toxic .text-gray-700, .row-premium-cyber .text-gray-700, .row-premium-crystal .text-gray-700, .row-premium-dark .text-gray-700, .row-premium-galaxy .text-gray-700 { color: #f1f5f9 !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .row-premium-thunder .text-gray-500, .row-premium-volcano .text-gray-500, .row-premium-toxic .text-gray-500, .row-premium-cyber .text-gray-500, .row-premium-crystal .text-gray-500, .row-premium-dark .text-gray-500, .row-premium-galaxy .text-gray-500 { color: #cbd5e1 !important; }
+
+        /* 🌟 แอนิเมชันลูกเล่นธรรมชาติ */
+        @keyframes rowFloatUp { 0% { transform: translateY(10px) scale(0.5); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-10px) scale(1.2); opacity: 0; } }
+        @keyframes rowFloatDown { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(10px) translateX(15px) rotate(180deg); opacity: 0; } }
+        @keyframes rowPulseAura { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.8; transform: scale(1.2); } }
+
+        /* ให้เอฟเฟกต์อยู่หลังตัวหนังสือ */
+        .student-row[class*="row-premium-"] { position: relative; }
+        .student-row[class*="row-premium-"] td { position: relative; z-index: 2; }
+
+        /* ไอคอนและลูกเล่นประจำแถบ */
+        .row-premium-bronze::after { content: '🥉 ✨'; position: absolute; right: 10%; top: 10px; font-size: 14px; animation: rowPulseAura 2s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-silver::after { content: '🥈 ✨'; position: absolute; right: 10%; top: 10px; font-size: 14px; animation: rowPulseAura 2s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-gold::after { content: '🥇 ✨'; position: absolute; right: 10%; top: 10px; font-size: 14px; animation: rowPulseAura 2s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-diamond::after { content: '💎 ✨'; position: absolute; right: 10%; top: 10px; font-size: 14px; animation: rowPulseAura 2s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-sakura::after { content: '🌸 🍃'; position: absolute; left: 22%; top: 5px; font-size: 14px; animation: rowFloatDown 3.5s linear infinite; pointer-events: none; opacity: 0.7; z-index: 1; }
+        .row-premium-blizzard::after { content: '❄️ ⛄'; position: absolute; left: 30%; top: 5px; font-size: 12px; animation: rowFloatDown 3s linear infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-thunder::after { content: '⚡ 💧'; position: absolute; right: 25%; top: 5px; font-size: 14px; animation: rowFloatDown 2s linear infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-volcano::after { content: '🔥 🌋'; position: absolute; right: 15%; bottom: 5px; font-size: 14px; animation: rowFloatUp 2.5s ease-in infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-toxic::after { content: '🦠 🫧'; position: absolute; left: 20%; bottom: 5px; font-size: 14px; animation: rowFloatUp 3s ease-out infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-aquarium::after { content: '🐟 🫧'; position: absolute; left: 35%; bottom: 5px; font-size: 16px; animation: rowFloatUp 3.5s ease-in-out infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-forest::after { content: '🍃 🌿'; position: absolute; left: 18%; top: 5px; font-size: 14px; animation: rowFloatDown 4s linear infinite; pointer-events: none; opacity: 0.7; z-index: 1; }
+        .row-premium-cyber::after { content: '0 1 <>'; position: absolute; right: 20%; top: 5px; font-size: 12px; color: #4ade80; animation: rowFloatDown 2.5s linear infinite; pointer-events: none; opacity: 0.8; z-index: 1; font-family: monospace;}
+        .row-premium-crystal::after { content: '💎 🔮'; position: absolute; right: 25%; bottom: 5px; font-size: 14px; animation: rowFloatUp 4s ease-in-out infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-dark::after { content: '🦇 🌑'; position: absolute; left: 15%; top: 10px; font-size: 14px; animation: rowPulseAura 3s infinite alternate; pointer-events: none; opacity: 0.6; z-index: 1; }
+        .row-premium-holy::after { content: '✨ 🕊️'; position: absolute; left: 40%; top: 10px; font-size: 16px; animation: rowPulseAura 2.5s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-galaxy::after { content: '🌟 🛸'; position: absolute; right: 18%; top: 5px; font-size: 14px; animation: rowFloatDown 4.5s linear infinite; pointer-events: none; opacity: 0.8; z-index: 1; }
+        .row-premium-rainbow::after { content: '🌟 🌈 ✨'; position: absolute; left: 28%; top: 10px; font-size: 14px; animation: rowPulseAura 1.5s infinite alternate; pointer-events: none; opacity: 0.8; z-index: 1; letter-spacing: 10px; }
+		
+		/* =========================================
+           🎴 พื้นหลังการ์ดแฟชั่น (Card Effects) 
+           ========================================= */
+        /* เอฟเฟกต์การ์ดวิบวับ (Sparkle Card) เดิม */
+        @keyframes cardShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .card-premium-sparkle { background: linear-gradient(135deg, #ffffff 0%, #fef9c3 25%, #fde047 50%, #fef9c3 75%, #ffffff 100%) !important; background-size: 200% 200% !important; animation: cardShine 3s ease infinite !important; box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.8) !important; border: 2px solid #fde047 !important; }
+        
+        /* เซ็ตการ์ดเอฟเฟกต์ใหม่ 13 แบบ */
+        .card-effect-sakura { background: linear-gradient(135deg, #fdf2f8, #fbcfe8, #fce7f3) !important; border-color: #f472b6 !important; }
+        .card-effect-aquarium { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 45%, #082f49 100%) !important; border-color: #38bdf8 !important; }
+        .card-effect-aquarium::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.5) 0%, transparent 60%), linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0) 100%); background-size: 100% 100%, 200% 200%; animation: waterLight 5s ease-in-out infinite; z-index: 1; pointer-events: none; mix-blend-mode: overlay; }
+        .card-effect-blizzard { background: linear-gradient(135deg, #e0f2fe, #bae6fd, #e0f2fe) !important; border-color: #38bdf8 !important; }
+        .card-effect-volcano { background: linear-gradient(135deg, #450a0a, #991b1b, #ea580c) !important; border-color: #f97316 !important; }
+        .card-effect-holy { background: linear-gradient(135deg, #fffff0, #fef08a, #fffff0) !important; border-color: #fbbf24 !important; }
+        .card-effect-forest { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%) !important; border-color: #15803d !important; }
+        .card-effect-galaxy { background: linear-gradient(135deg, #0f172a, #4c1d95, #1e3a8a, #0f172a) !important; background-size: 200% 200% !important; animation: spacePan 8s linear infinite !important; border-color: #d946ef !important; }
+        .card-effect-thunder { background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b) !important; border-color: #818cf8 !important; }
+        .card-effect-toxic { background: linear-gradient(135deg, #14532d, #064e3b) !important; border-color: #84cc16 !important; box-shadow: inset 0 0 20px #a3e635 !important; }
+        .card-effect-cyber { background: #000 !important; border-color: #22c55e !important; box-shadow: inset 0 0 15px #22c55e !important; }
+        .card-effect-crystal { background: linear-gradient(135deg, #fae8ff, #d8b4fe, #c026d3) !important; border-color: #e879f9 !important; }
+        .card-effect-dark { background: linear-gradient(135deg, #09090b, #1e1b4b) !important; border-color: #4c1d95 !important; }
+        .card-effect-rainbow { background: linear-gradient(90deg, #fecaca, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff, #fecaca) !important; background-size: 200% auto !important; animation: spacePan 3s linear infinite !important; border-color: #fff !important; }
+
+        /* 🌟 ระบบบังคับสีตัวอักษรให้อ่านออกในการ์ดสีมืด */
+        .card-dark-theme { color: #f8fafc !important; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+        .card-dark-theme .text-gray-900, .card-dark-theme .text-gray-800, .card-dark-theme .text-gray-700 { color: #ffffff !important; }
+        .card-dark-theme .text-gray-600, .card-dark-theme .text-gray-500, .card-dark-theme .text-gray-400 { color: #cbd5e1 !important; }
+        .card-dark-theme .bg-white { background-color: rgba(255,255,255,0.15) !important; border-color: rgba(255,255,255,0.3) !important; color: #fff !important; backdrop-filter: blur(4px); }
+
+        /* ดันข้อความในการ์ดขึ้นมาทับเอฟเฟกต์ */
+        .card-effect-container > div, .card-effect-container > button, .card-effect-container > span { position: relative; z-index: 10; }
+		
+		/* 🌟 เอฟเฟกต์ปุ่มสปอนเซอร์ห้องเรียน 4 ระดับ */
+        .class-sponsor-bronze {
+            background: linear-gradient(135deg, #fffbeb 0%, #fed7aa 50%, #fffbeb 100%) !important;
+            border: 2px solid #ea580c !important;
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.2) !important;
+            transform: scale(1.01); z-index: 10;
+        }
+        .class-sponsor-silver {
+            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 50%, #f8fafc 100%) !important;
+            border: 2px solid #94a3b8 !important;
+            box-shadow: 0 5px 15px rgba(148, 163, 184, 0.3) !important;
+            transform: scale(1.015); z-index: 10;
+        }
+        .class-sponsor-gold {
+            background: linear-gradient(135deg, #ffffff 0%, #fef9c3 25%, #fde047 50%, #fef9c3 75%, #ffffff 100%) !important;
+            background-size: 200% 200% !important; animation: cardShine 3s ease infinite !important;
+            box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.8) !important;
+            border: 2px solid #fde047 !important; transform: scale(1.02); z-index: 10;
+        }
+        .class-sponsor-diamond {
+            background: linear-gradient(135deg, #ecfeff 0%, #a5f3fc 25%, #e0e7ff 50%, #a5f3fc 75%, #ecfeff 100%) !important;
+            background-size: 200% 200% !important; animation: cardShine 2.5s ease infinite !important;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.9) !important;
+            border: 2px solid #22d3ee !important; transform: scale(1.03); z-index: 10;
+        }
+		/* 🌊 สปอนเซอร์ อควาเรียม V4 (เพิ่มมิติน้ำลึก + แสงแดดตกกระทบ) */
+        @keyframes waterLight {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes fishSwimRight {
+            0% { transform: translateX(-20px) scaleX(-1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(250px) scaleX(-1); opacity: 0; }
+        }
+        @keyframes fishSwimLeft {
+            0% { transform: translateX(250px) scaleX(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(-20px) scaleX(1); opacity: 0; }
+        }
+        @keyframes bubbleUpAnim {
+            0% { transform: translateY(50px) translateX(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-40px) translateX(15px) scale(1.2); opacity: 0; }
+        }
+        
+        .class-sponsor-aquarium {
+            /* 🌟 1. ไล่สีน้ำ 3 ระดับ (ผิวน้ำ -> กลางน้ำ -> ก้นตู้ลึก) */
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 45%, #082f49 100%) !important;
+            border: 2px solid #38bdf8 !important;
+            position: relative;
+            overflow: hidden;
+            transform: scale(1.03);
+            z-index: 10;
+            /* 🌟 2. เงากระจกตู้ปลา (สว่างด้านบน มืดด้านล่าง) */
+            box-shadow: 
+                0 10px 25px rgba(2, 132, 199, 0.5), 
+                inset 0 15px 20px rgba(255, 255, 255, 0.3), 
+                inset 0 -15px 30px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        /* 🌟 3. เอฟเฟกต์คลื่นแสง (แสงแดดส่องผ่านน้ำจากด้านบน) */
+        .class-sponsor-aquarium::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* แสงกลมๆ ตรงกลาง + คลื่นแสงเฉียงๆ */
+            background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.5) 0%, transparent 60%),
+                        linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0) 100%);
+            background-size: 100% 100%, 200% 200%;
+            animation: waterLight 5s ease-in-out infinite;
+            z-index: 1; /* ให้อยู่หลังตัวหนังสือ */
+            pointer-events: none;
+            mix-blend-mode: overlay; /* ผสมแสงให้กลืนกับสีน้ำ */
+        }
+
+        .class-sponsor-aquarium h3, .class-sponsor-aquarium span { 
+            color: #ffffff !important; 
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6); /* เพิ่มเงาตัวหนังสือให้ลอยเด่นจากน้ำลึก */
+            position: relative;
+            z-index: 2; /* ดันตัวหนังสือให้อยู่หน้าสุด */
+        }
+
+        /* 🌿 สปอนเซอร์ พฤกษาเวทมนตร์ (Forest/Roots) */
+        @keyframes fireflies {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            50% { transform: translate(15px, -15px) scale(1.5); opacity: 1; }
+            100% { transform: translate(0, -30px) scale(1); opacity: 0; }
+        }
+        .class-sponsor-forest {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%) !important;
+            border: 4px dashed #15803d !important; /* กรอบเส้นประคล้ายรากไม้/เถาวัลย์ */
+            box-shadow: 0 10px 25px rgba(22, 101, 52, 0.3) !important;
+            position: relative; overflow: hidden; transform: scale(1.03); z-index: 10;
+        }
+        .class-sponsor-forest::before, .class-sponsor-forest::after {
+            content: ''; position: absolute; width: 8px; height: 8px; background: #bef264; 
+            border-radius: 50%; box-shadow: 0 0 15px 3px #bef264; opacity: 0;
+            animation: fireflies 4s infinite alternate; pointer-events: none;
+        }
+        .class-sponsor-forest::before { left: 20%; bottom: 10%; animation-delay: 0s; }
+        .class-sponsor-forest::after { right: 15%; bottom: 20%; animation-delay: 2s; }
+
+        /* 🌌 สปอนเซอร์ กาแล็กซี (Galaxy) */
+        @keyframes spacePan {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; }
+        }
+        .class-sponsor-galaxy {
+            background: linear-gradient(135deg, #0f172a, #4c1d95, #1e3a8a, #0f172a) !important;
+            background-size: 200% 200% !important;
+            animation: spacePan 8s linear infinite !important;
+            border: 2px solid #d946ef !important;
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.6), inset 0 0 20px rgba(0,0,0,0.8) !important;
+            position: relative; transform: scale(1.04); z-index: 10;
+        }
+        /* บังคับตัวหนังสือในปุ่มกาแล็กซีให้เป็นสีขาวจะได้อ่านออก */
+        .class-sponsor-galaxy .text-gray-700 { color: #fdf4ff !important; } 
+        .class-sponsor-galaxy .text-gray-500 { color: #e9d5ff !important; }
+		/* 🌸 สปอนเซอร์ ซากุระ (Sakura) V2 อลังการ */
+        @keyframes sakuraFallAnim { 
+            0% { transform: translateY(-20px) rotate(0deg) translateX(0px); opacity: 0; } 
+            10% { opacity: 0.9; } 
+            90% { opacity: 0.9; }
+            100% { transform: translateY(120px) rotate(360deg) translateX(30px); opacity: 0; } 
+        }
+        .class-sponsor-sakura { 
+            background: linear-gradient(135deg, #fdf2f8, #fbcfe8, #fce7f3) !important; 
+            border: 2px solid #f472b6 !important; 
+            position: relative; 
+            overflow: hidden; 
+            transform: scale(1.03); 
+            z-index: 10; 
+            box-shadow: 0 5px 15px rgba(244,114,182,0.3) !important;
+        }
+        /* ลบ ::before และ ::after ของเดิมทิ้งไป เพราะเราจะใช้ JS สร้างแทน */
+
+        /* ❄️ สปอนเซอร์ พายุหิมะ (Blizzard) */
+        @keyframes snow { 
+            0% { transform: translateY(-20px) translateX(0); opacity: 0; } 
+            50% { opacity: 1; } 
+            100% { transform: translateY(40px) translateX(10px); opacity: 0; } 
+        }
+        .class-sponsor-blizzard { background: linear-gradient(135deg, #e0f2fe, #bae6fd, #e0f2fe) !important; border: 2px solid #38bdf8 !important; position: relative; overflow: hidden; transform: scale(1.03); z-index: 10; box-shadow: 0 5px 15px rgba(56,189,248,0.3) !important;}
+        .class-sponsor-blizzard::before { content: '❄️'; position: absolute; font-size: 16px; animation: snow 3s infinite; left: 20%; top: -10px; }
+        .class-sponsor-blizzard::after { content: '❄️'; position: absolute; font-size: 12px; animation: snow 2.5s infinite 1s; right: 25%; top: -10px; }
+
+        /* ⚡ สปอนเซอร์ พายุสายฟ้า (Thunder) */
+        @keyframes lightning { 0%, 90% { background-color: transparent; } 92% { background-color: rgba(255,255,255,0.8); } 95% { background-color: transparent; } 97% { background-color: rgba(255,255,255,0.9); } 100% { background-color: transparent; } }
+        .class-sponsor-thunder { background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b) !important; border: 2px solid #818cf8 !important; position: relative; overflow: hidden; transform: scale(1.03); z-index: 10; box-shadow: 0 5px 20px rgba(49,46,129,0.8) !important;}
+        .class-sponsor-thunder::before { content: ''; position: absolute; inset: 0; animation: lightning 5s infinite; pointer-events: none; border-radius: 10px;}
+        .class-sponsor-thunder .text-gray-700, .class-sponsor-thunder .text-gray-500 { color: #fff !important; }
+
+        /* 🌋 สปอนเซอร์ ภูเขาไฟ (Volcano) */
+        @keyframes embers { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-30px) scale(0.5); opacity: 0; } }
+        .class-sponsor-volcano { background: linear-gradient(135deg, #450a0a, #991b1b, #ea580c) !important; border: 2px solid #f97316 !important; position: relative; overflow: hidden; transform: scale(1.03); z-index: 10; box-shadow: 0 5px 20px rgba(153,27,27,0.8) !important;}
+        .class-sponsor-volcano::after { content: '🔥'; position: absolute; font-size: 14px; animation: embers 2s infinite; left: 10%; bottom: 10%; pointer-events: none;}
+        .class-sponsor-volcano .text-gray-700, .class-sponsor-volcano .text-gray-500 { color: #fff !important; }
+
+        /* ☠️ สปอนเซอร์ พิษมรณะ (Toxic) */
+        @keyframes toxicPulse { 0%, 100% { box-shadow: 0 0 10px #65a30d, inset 0 0 10px #65a30d; } 50% { box-shadow: 0 0 25px #a3e635, inset 0 0 20px #a3e635; } }
+        .class-sponsor-toxic { background: linear-gradient(135deg, #14532d, #064e3b) !important; border: 2px solid #84cc16 !important; animation: toxicPulse 2s infinite !important; transform: scale(1.03); z-index: 10;}
+        .class-sponsor-toxic .text-gray-700, .class-sponsor-toxic .text-gray-500 { color: #fff !important; }
+
+        /* 💻 สปอนเซอร์ ไซเบอร์ (Cyber) */
+        .class-sponsor-cyber { background: #000 !important; border: 2px solid #22c55e !important; box-shadow: 0 0 15px #22c55e, inset 0 0 10px #22c55e !important; transform: scale(1.03); z-index: 10; font-family: monospace;}
+        .class-sponsor-cyber .text-gray-700, .class-sponsor-cyber .text-gray-500 { color: #4ade80 !important; }
+
+        /* 🔮 สปอนเซอร์ คริสตัล (Crystal) */
+        .class-sponsor-crystal { background: linear-gradient(135deg, #fae8ff, #d8b4fe, #c026d3) !important; border: 2px solid #e879f9 !important; transform: scale(1.03); z-index: 10; box-shadow: 0 10px 25px rgba(216,180,254,0.5) !important;}
+        .class-sponsor-crystal .text-gray-700, .class-sponsor-crystal .text-gray-500 { color: #fff !important; }
+
+        /* 🦇 สปอนเซอร์ รัตติกาล (Dark) */
+        .class-sponsor-dark { background: linear-gradient(135deg, #09090b, #1e1b4b) !important; border: 2px solid #4c1d95 !important; box-shadow: 0 10px 25px rgba(0,0,0,0.8) !important; transform: scale(1.02); z-index: 10;}
+        .class-sponsor-dark .text-gray-700, .class-sponsor-dark .text-gray-500 { color: #e2e8f0 !important; }
+
+        /* ✨ สปอนเซอร์ แสงศักดิ์สิทธิ์ (Holy) */
+        @keyframes holyShine { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+        .class-sponsor-holy { background: linear-gradient(135deg, #fffff0, #fef08a, #fffff0) !important; border: 2px solid #fbbf24 !important; box-shadow: 0 0 30px #fef08a, inset 0 0 20px #fff !important; position: relative; overflow: hidden; transform: scale(1.04); z-index: 10;}
+        .class-sponsor-holy::after { content: '✨'; position: absolute; font-size: 24px; left: 80%; top: 20%; animation: holyShine 3s infinite; pointer-events: none;}
+
+        /* 🌈 สปอนเซอร์ สายรุ้ง (Rainbow Legendary) */
+        .class-sponsor-rainbow { background: linear-gradient(90deg, #fecaca, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff, #fecaca) !important; background-size: 200% auto !important; animation: spacePan 3s linear infinite !important; border: 3px solid #fff !important; box-shadow: 0 0 20px rgba(255,255,255,0.8) !important; transform: scale(1.05); z-index: 10;}
+		
+		/* =========================================
+           ✨ อัปเกรด Animation สำหรับระบบ Master Particle
+           ========================================= */
+        @keyframes snowFallAnim { 
+            0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; } 
+            20% { opacity: 0.9; } 
+            80% { opacity: 0.9; } 
+            100% { transform: translateY(150px) translateX(30px) rotate(180deg); opacity: 0; } 
+        }
+        @keyframes emberRiseAnim { 
+            0% { transform: translateY(20px) translateX(0) scale(0.5); opacity: 0; } 
+            20% { opacity: 1; } 
+            100% { transform: translateY(-120px) translateX(-20px) scale(1.2); opacity: 0; } 
+        }
+        @keyframes holyFloatAnim {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-40px) scale(0.5); opacity: 0; }
+        }
+		
+		/* 🌌 อนิเมชันสำหรับดาวเคราะห์ในกาแล็กซี */
+        @keyframes spaceFloatRight {
+            0% { transform: translate(-20px, 20px) rotate(-30deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translate(250px, -20px) rotate(30deg) scale(1.2); opacity: 0; }
+        }
+        @keyframes spaceFloatLeft {
+            0% { transform: translate(250px, -20px) rotate(30deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translate(-20px, 20px) rotate(-30deg) scale(1.2); opacity: 0; }
+        }
+        
+        /* 🌟 ดันข้อความและหลอดความคืบหน้าให้อยู่หน้าสุด (มิติ 3D ให้อ่านง่าย) */
+        .class-button[class*="class-sponsor-"] > div {
+            position: relative;
+            z-index: 2; /* ดันเนื้อหาขึ้นมา */
+        }
+        
+        /* ยกเลิก CSS ::before/after ของเดิมที่ดูแข็งๆ ทิ้งไป เพื่อใช้ JS ผลิตแทนให้สวยกว่า */
+        .class-sponsor-blizzard::before, .class-sponsor-blizzard::after,
+        .class-sponsor-volcano::after, .class-sponsor-holy::after,
+        .class-sponsor-forest::before, .class-sponsor-forest::after {
+            display: none !important;
+        }
+		
+		/* 💻 อนิเมชันฝนดิจิทัล (Cyber) */
+        @keyframes matrixFallAnim {
+            0% { transform: translateY(-20px); opacity: 0; }
+            10% { opacity: 1; text-shadow: 0 0 5px #22c55e; }
+            90% { opacity: 1; }
+            100% { transform: translateY(150px); opacity: 0; }
+        }
+        /* 💧 อนิเมชันฝนตกหนัก (Thunder) */
+        @keyframes rainFallAnim {
+            0% { transform: translate(0, -20px) scaleY(1); opacity: 0; }
+            10% { opacity: 0.8; transform: translate(5px, 0) scaleY(1.5); }
+            100% { transform: translate(30px, 150px) scaleY(1.5); opacity: 0; }
+        }
+		
+		/* 🌟 ปิดระบบลูกเล่นแถบตารางแบบเก่า (แบบแข็งๆ) เพื่อใช้โรงงานเวทมนตร์แทน */
+        .student-row[class*="row-premium-"]::after {
+            display: none !important;
+        }
+
+
+
+/* MKM-MERGE-001: ลดแอนิเมชันสำหรับผู้ใช้ที่เลือก Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    .podium-card, .tungjad-avatar, .tungjad-avatar-silver, .tungjad-avatar-bronze,
+    .tungjad-avatar-white, [class*="class-sponsor-"], [class*="card-effect-"],
+    [class*="row-premium-"], [class*="frame-"] {
+        animation: none !important;
+        transition: none !important;
+    }
+    .mkm-fx-particle { display: none !important; }
+}
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
@@ -280,7 +870,19 @@
             </div>
             </header>
 
-        <div id="class-selection-view" class="view-container active">          
+        <div id="class-selection-view" class="view-container active">
+            <div id="globalLeaderboardSection" class="mb-10 hidden bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col items-center justify-center mb-2 sm:mb-6 text-center">
+                    <div class="bg-blue-100 text-blue-600 p-3 sm:p-4 rounded-full mb-3 shadow-inner">
+                        <i class="fas fa-globe-asia text-3xl sm:text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight">Top สุดในแต่ละห้อง</h2>
+                    <p class="text-sm sm:text-base text-gray-500 mt-1">นักเรียนที่มีคะแนนรวมสูงสุดของแต่ละห้องเรียน</p>
+                </div>
+                
+                <div id="globalPodiumContainer" class="flex flex-wrap justify-center items-end gap-x-4 gap-y-12 pt-16 sm:pt-24 px-1 sm:px-4 w-full mx-auto">
+                    </div>
+            </div>
             <div id="class-buttons-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 </div>
             
@@ -304,6 +906,17 @@
             </div>
 
         <div id="student-summary-view" class="view-container">
+            <div id="leaderboardSection" class="mb-10 mt-4 hidden bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col items-center justify-center mb-2 sm:mb-6 text-center">
+                    <div class="bg-yellow-100 text-yellow-600 p-3 sm:p-4 rounded-full mb-3 shadow-inner">
+                        <i class="fas fa-crown text-3xl sm:text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight">กระดานจัดอันดับประจำห้อง</h2>
+                </div>
+                
+                <div id="podiumContainer" class="flex flex-row justify-center items-end pt-8 sm:pt-12 px-1 sm:px-4 w-full max-w-4xl mx-auto">
+                    </div>
+            </div>
             <div class="mb-4 flex flex-col sm:flex-row gap-2">
 
                 <div class="relative flex-1">
@@ -529,7 +1142,7 @@
     </div>
 
     <div id="pinManagerModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0 z-[80]">
-        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-md transform -translate-y-10 transition-all flex flex-col max-h-[90vh]">
+        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-2xl transform -translate-y-10 transition-all flex flex-col max-h-[90vh]">
             <div class="p-4 border-b border-gray-200 flex justify-between items-center bg-indigo-50 rounded-t-xl">
                 <h3 class="text-lg font-bold text-indigo-800"><i class="fas fa-key"></i> รหัส PIN และแต้มสะสม</h3>
                 <button onclick="closeModal(document.getElementById('pinManagerModal'))" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
@@ -539,7 +1152,65 @@
         </div>
     </div>
 	
-	<div id="gameModeModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 hidden opacity-0 z-[70]">
+	    <!-- Admin-only points editor (balance only; scores/grades are untouched). -->
+    <!-- PATCH-MKMTASK-ADMIN-PIN-OPTIONS-007: Admin may reset or choose a PIN; reward wallet only. -->
+    <div id="adminPinActionsModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 hidden opacity-0 z-[95]">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 sm:p-6 transform -translate-y-10">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-black text-indigo-800"><i class="fas fa-key mr-2"></i>จัดการรหัสผ่านนักเรียน</h3>
+                <button type="button" id="adminPinCancelTop" class="text-gray-500 hover:text-gray-700 p-1" aria-label="ปิด"><i class="fas fa-times"></i></button>
+            </div>
+            <p id="adminPinStudent" class="font-bold text-gray-800 mb-1"></p>
+            <p class="text-xs text-gray-500 mb-4">รหัสใหม่นี้ใช้ร่วมกันทุกวิชาและทุกภาคเรียนที่เชื่อมบัญชี V4 แล้ว โดยไม่กระทบแต้ม ไอเทม หรือคะแนนงาน</p>
+            <div id="adminPinChoiceView" class="space-y-3">
+                <button type="button" id="adminPinResetChoice" class="w-full text-left border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl p-3 flex items-center gap-3">
+                    <i class="fas fa-random text-xl"></i><span><strong class="block">รีเซ็ตรหัสผ่าน</strong><span class="block text-xs">สุ่มรหัสเริ่มต้นใหม่ 6 หลัก</span></span>
+                </button>
+                <button type="button" id="adminPinManualChoice" class="w-full text-left border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 rounded-xl p-3 flex items-center gap-3">
+                    <i class="fas fa-pencil-alt text-xl"></i><span><strong class="block">เปลี่ยนรหัสผ่าน</strong><span class="block text-xs">กำหนดรหัสใหม่เอง เช่น 677</span></span>
+                </button>
+                <button type="button" id="adminPinCancel" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold p-2.5">ยกเลิก</button>
+            </div>
+            <form id="adminPinManualForm" class="hidden space-y-3" autocomplete="off">
+                <label class="block text-sm font-bold text-gray-700" for="adminPinNewValue">รหัสผ่านใหม่</label>
+                <input id="adminPinNewValue" type="text" spellcheck="false" autocomplete="off" class="block w-full border-2 border-indigo-200 rounded-xl p-3 text-center font-bold text-lg focus:border-indigo-500 outline-none" placeholder="กรอกรหัสผ่านใหม่" required>
+                <label class="block text-sm font-bold text-gray-700" for="adminPinConfirmValue">ยืนยันรหัสผ่านใหม่อีกครั้ง</label>
+                <input id="adminPinConfirmValue" type="text" spellcheck="false" autocomplete="off" class="block w-full border-2 border-indigo-200 rounded-xl p-3 text-center font-bold text-lg focus:border-indigo-500 outline-none" placeholder="กรอกรหัสเดิมอีกครั้ง" required>
+                <p id="adminPinError" class="hidden text-red-600 text-xs font-bold" role="alert"></p>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" id="adminPinBack" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold py-3">ย้อนกลับ</button>
+                    <button type="submit" id="adminPinSave" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold py-3">บันทึกรหัสใหม่</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminPointsModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 hidden opacity-0 z-[90]">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5 sm:p-6 transform -translate-y-10">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-black text-lg text-indigo-800"><i class="fas fa-coins mr-2"></i>แก้ไขแต้มสะสม</h3>
+                <button type="button" id="adminPointsCancelTop" class="text-gray-500 hover:text-gray-700 p-1" aria-label="ปิด"><i class="fas fa-times"></i></button>
+            </div>
+            <p id="adminPointsStudent" class="font-bold text-gray-800 mb-1"></p>
+            <p id="adminPointsClass" class="text-gray-500 text-xs mb-4"></p>
+            <div class="bg-orange-50 border border-orange-100 p-3 rounded-xl mb-3 flex justify-between items-center">
+                <span class="text-sm font-semibold text-gray-600">ยอดแต้มปัจจุบัน</span>
+                <strong id="adminPointsCurrent" class="text-xl text-orange-600">0</strong>
+            </div>
+            <form id="adminPointsForm">
+                <label for="adminPointsNewValue" class="block font-bold text-sm text-gray-700 mb-1">ยอดแต้มใหม่ (ยอดคงเหลือทั้งหมด)</label>
+                <input id="adminPointsNewValue" type="number" min="0" max="999999999" step="1" required inputmode="numeric" class="block w-full rounded-xl border-2 border-indigo-200 p-3 text-lg font-black text-center focus:border-indigo-500 outline-none" placeholder="ระบุยอดแต้มใหม่">
+                <p class="text-xs text-gray-500 mt-2">แก้เฉพาะแต้มในกระเป๋าของนักเรียน ไม่ลบไอเทม ไม่เปลี่ยน PIN และไม่แก้คะแนนงาน</p>
+                <p id="adminPointsError" class="text-red-600 text-xs font-bold mt-2 hidden" role="alert"></p>
+                <div class="grid grid-cols-2 gap-2 mt-5">
+                    <button type="button" id="adminPointsCancel" class="bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold py-3">ยกเลิก</button>
+                    <button type="submit" id="adminPointsSave" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold py-3">บันทึกแต้ม</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<div id="gameModeModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 hidden opacity-0 z-[70]">
         <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform -translate-y-10 transition-all">
             
             <div class="bg-gradient-to-r from-emerald-400 to-teal-500 p-4 text-center relative">
