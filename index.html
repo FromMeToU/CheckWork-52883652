@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบติดตามงาน — MKMTASK V4.8</title>
+    <title>ระบบติดตามงาน — MKMTASK V5.0 · 49 Games</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -828,6 +828,43 @@
     }
     .mkm-fx-particle { display: none !important; }
 }
+/* PATCH-MKMTASK-MATH-ARCADE-012 — compact, phone-friendly library and challenge. */
+.ma-library-inner{max-height:min(88vh,850px);display:flex;flex-direction:column;overflow:hidden}
+.ma-library-body{padding:16px;overflow:auto;overscroll-behavior:contain}
+.ma-filter-row{display:flex;gap:8px;overflow:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.ma-filter{flex:0 0 auto;white-space:nowrap;border-radius:999px;border:1px solid #cbd5e1;background:#fff;padding:8px 13px;font-size:12px;font-weight:800;color:#475569}
+.ma-filter-on{color:#fff;background:#4338ca;border-color:#4338ca}
+.ma-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.ma-game{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:150px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;box-shadow:0 4px 15px rgba(15,23,42,.03);transition:transform .12s,border-color .12s}
+.ma-game:hover,.ma-game:focus-visible{transform:translateY(-2px);border-color:#8b5cf6;outline:none;box-shadow:0 8px 20px rgba(99,102,241,.13)}
+.ma-game-icon{width:39px;height:39px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#4338ca;font-size:19px}
+.ma-game-title{color:#1e293b;font-size:15px;font-weight:900;line-height:1.35}
+.ma-game-sub{color:#64748b;font-size:11px;line-height:1.5}
+.ma-game-play{margin-top:auto;color:#4338ca;font-size:12px;font-weight:900}
+.ma-empty{padding:28px;text-align:center;color:#64748b;grid-column:1/-1}
+.ma-quiz{max-height:90vh;overflow:auto;overscroll-behavior:contain}
+.ma-question{font-size:clamp(22px,4.5vw,30px);font-weight:900;line-height:1.5;text-align:center;color:#1e293b;overflow-wrap:anywhere;margin:16px 0}
+.ma-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ma-choice{background:#eef2ff;border:2px solid #c7d2fe;border-radius:14px;padding:14px 10px;min-height:60px;font-size:20px;font-weight:900;color:#312e81;overflow-wrap:anywhere}
+.ma-choice:hover,.ma-choice:focus-visible{background:#ddd6fe;border-color:#8b5cf6}
+.ma-answer-form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ma-answer-form input{flex:1 1 150px;min-width:0;border:2px solid #c7d2fe;border-radius:12px;padding:13px;font-size:22px;font-weight:900;text-align:center}
+.ma-answer-form button{flex:0 0 auto;background:#4f46e5;color:white;padding:13px 18px;border-radius:12px;font-weight:900}
+.ma-feedback{text-align:center;min-height:30px;font-weight:800;font-size:13px;margin:12px 0}
+.ma-incorrect{color:#dc2626}.ma-correct{color:#059669}
+.ma-bars{display:flex;gap:14px;align-items:flex-end;justify-content:center;border-bottom:2px solid #cbd5e1;min-height:135px;padding:8px 5px 0}
+.ma-barcol{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#334155;font-weight:700}
+.ma-bar{width:30px;background:linear-gradient(#818cf8,#4f46e5);border-radius:5px 5px 0 0}
+.ma-barcol small{font-size:10px}
+@media(max-width:400px){.ma-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ma-game{padding:10px;min-height:145px}.ma-game-title{font-size:13px}.ma-options{gap:7px}.ma-choice{font-size:16px}}
+
+
+/* V5.0 responsive casual games */
+.ma50-card{border:1px solid #dbe4f1;border-radius:18px;background:#fff;padding:13px 10px;text-align:center;min-height:137px;box-shadow:0 3px 10px #3341550a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ma50-face{font-size:30px}.ma50-cardtitle{font-weight:900;font-size:14px;color:#334155}.ma50-card small{font-size:11px;color:#64748b}.ma50-status{font-size:11px;font-weight:800;color:#6366f1;margin-top:auto}.ma50-done{background:#f1f5f9;opacity:.75}.ma50-done .ma50-status{color:#64748b}.ma50-now{outline:2px solid #10b981}
+.ma50-stage{font-family:Sarabun,sans-serif;text-align:center;color:#334155}.ma50-stage>p{font-weight:800;font-size:15px;margin:8px 0 15px}.ma50-grid{display:grid;gap:7px;margin:12px auto;max-width:400px}.ma50-tile{background:#f1f5f9;border:2px solid #dbeafe;border-radius:13px;min-height:57px;padding:5px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;touch-action:manipulation;user-select:none;cursor:pointer;box-shadow:0 2px 5px #0000000b}.ma50-tile:hover,.ma50-tile:focus-visible{border-color:#6366f1;background:#eef2ff;outline:none}.ma50-arrows{display:flex;justify-content:center;gap:10px;margin-top:16px}.ma50-arrows .ma50-tile{min-width:54px}.ma50-targetfield{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:15px auto}.ma50-targetfield .ma50-tile{min-height:65px}.ma50-targetactive{background:#fef08a;border-color:#f59e0b}.ma50-hanoi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px auto;max-width:420px}.ma50-hanoi .ma50-tile{font-size:16px;min-height:140px;display:block;line-height:1.3;word-break:break-word}.ma50-keypad{display:flex;align-items:stretch;gap:7px;max-width:350px;margin:15px auto}.ma50-keypad input{width:50%;border:2px solid #cbd5e1;padding:8px;font-size:22px;border-radius:12px}.ma50-keypad button{flex:1;font-size:18px}.ma50-victory{text-align:center;font-size:62px;padding:36px 6px}.ma50-victory h3{font-weight:900;font-size:26px;color:#16a34a}.ma50-victory p{font-size:14px;color:#475569}
+@media(max-width:420px){.ma50-grid{gap:4px}.ma50-tile{min-height:48px;font-size:23px;padding:3px}.ma50-hanoi .ma50-tile{font-size:14px}.ma50-card{padding:9px 4px;min-height:128px}.ma50-cardtitle{font-size:12px}}
+
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
@@ -887,6 +924,10 @@
                 <div id="globalPodiumContainer" class="flex flex-wrap justify-center items-end gap-x-4 gap-y-12 pt-16 sm:pt-24 px-1 sm:px-4 w-full mx-auto">
                     </div>
             </div>
+            <div class="mb-5 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+                <div><div class="font-black text-lg">🎮 คลังเกมทั่วไป 49 เกม</div><div class="text-sm text-indigo-100">เกมสุ่มใหม่เฉพาะตัวทุกวัน ไม่ซ้ำจนกว่าจะเล่นครบ 49 เกม</div></div>
+                <button id="mathArcadePracticeHome" class="shrink-0 rounded-xl bg-white text-indigo-700 font-black px-5 py-3 shadow">ดูรายชื่อ 49 เกม <i class="fas fa-arrow-right ml-1"></i></button>
+            </div>
             <div id="class-buttons-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 </div>
             
@@ -929,6 +970,12 @@
                     </div>
                     <input type="text" id="studentSearchInput" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm shadow-sm" placeholder="ค้นหาชื่อนักเรียน...">
                 </div>
+              <button id="ma50PlayDailySummary" type="button" class="bg-gradient-to-r from-indigo-600 to-emerald-600 text-white font-bold py-2 px-3 rounded-lg shadow-sm flex items-center gap-2 whitespace-nowrap shrink-0" title="เล่นเกมสุ่มประจำตัว วันละหนึ่งเกม ต้องยืนยัน PIN">
+                  <i class="fas fa-dice"></i><span>เกมวันนี้</span>
+              </button>
+              <button id="mathArcadePracticeSummary" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded-lg shadow-sm flex justify-center items-center gap-2 whitespace-nowrap shrink-0" title="ดูรายชื่อเกม 49 เกม (ดูได้ ไม่เล่นซ้ำ)">
+                  <i class="fas fa-gamepad"></i><span>49 เกม</span>
+              </button>
               <button id="shopButton" onclick="window.openRewardShop()" class="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all transform hover:scale-105 flex items-center justify-center gap-2 whitespace-nowrap shrink-0">
                     <i class="fas fa-shopping-cart"></i> <span class="hidden sm:inline">ร้านค้า</span>
                 </button>
@@ -963,7 +1010,26 @@
     
     <div class="toast" id="toast"></div>
 
-    <div id="passwordModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0 z-[60]">
+<!-- PATCH-MKMTASK-MATH-ARCADE-012 — independent selector and puzzle, Firestore untouched -->
+<div id="mathArcadeLibraryModal" class="modal fixed inset-0 bg-slate-900 bg-opacity-80 flex items-center justify-center p-2 sm:p-5 hidden opacity-0 z-[85]">
+ <div class="modal-content ma-library-inner bg-slate-50 rounded-3xl shadow-2xl w-full max-w-5xl transform -translate-y-10">
+  <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-4 sm:p-5 text-white flex items-start justify-between gap-3">
+    <div><div class="text-2xl font-black">🎮 คลังเกมทั่วไป 49 เกม</div><p id="mathArcadeLibraryHint" class="text-xs sm:text-sm mt-1">เกมจะสุ่มให้ทีละคนหลังกรอก PIN</p></div>
+    <button type="button" id="mathArcadeLibraryClose" class="text-white bg-white bg-opacity-20 rounded-full px-3 py-2">✖</button>
+  </div>
+  <div class="ma-library-body"><input id="mathArcadeSearch" type="search" class="w-full bg-white rounded-xl p-3 border border-slate-300 mb-3" placeholder="🔎 ค้นหาชื่อเกม เช่น เขาวงกต ไพ่ ต่อภาพ..."/>
+   <div id="mathArcadeCategories" class="ma-filter-row"></div><div class="flex justify-between text-xs text-slate-500 font-bold"><span>คลังเกมดูรายการได้ แต่เล่นได้เฉพาะเกมที่สุ่มให้</span><span id="mathArcadeCount">49 เกม</span></div><div id="mathArcadeGrid" class="ma-grid"></div>
+  </div>
+ </div>
+</div>
+<div id="ma50PlayModal" class="modal fixed inset-0 bg-slate-900 bg-opacity-80 flex items-center justify-center p-2 sm:p-4 hidden opacity-0 z-[95]">
+ <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-xl transform -translate-y-10 overflow-hidden" style="max-height:95vh;overflow-y:auto">
+  <div class="p-4 text-white flex justify-between gap-2 items-start" style="background:linear-gradient(120deg,#4f46e5,#0d9488)"><div><h2 id="ma50Title" class="text-xl sm:text-2xl font-black">เกมวันนี้</h2><p id="ma50Sub" class="text-xs text-indigo-100 mt-1">เล่นผ่านเพื่อเข้ารายวิชา</p></div><button id="ma50Quit" class="bg-white bg-opacity-25 font-black rounded-full px-3 py-1">✖ ออก</button></div>
+  <div class="p-4 sm:p-6"><div id="ma50Stage" class="ma50-stage" aria-live="polite"></div><p id="ma50Alert" class="font-bold text-orange-700 text-center mt-3 min-h-[28px]" aria-live="polite"></p>
+  <p class="text-xs text-slate-400 text-center mt-3">หากออกก่อนผ่านเกมจะยังค้างอยู่ ไม่สุ่มเกมใหม่</p></div>
+ </div>
+</div>
+<div id="passwordModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0 z-[60]">
         <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-sm p-6 transform -translate-y-10">
             <h3 id="passwordModalTitle" class="text-xl font-bold mb-4">กรุณากรอกรหัสผ่าน</h3>
             <input type="password" id="passwordInput" class="w-full border-gray-300 rounded-lg p-2 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -1244,7 +1310,7 @@
                         <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 text-2xl shadow-sm shrink-0">🚀</div>
                         <div>
                             <div class="font-bold text-gray-700 text-lg">เข้าดูงานเฉยๆ</div>
-                            <div class="text-gray-500 text-xs mt-0.5">เล่นเพื่อปลดล็อค (ไม่รับแต้ม)</div>
+                            <div class="text-gray-500 text-xs mt-0.5">เล่นเกมให้ผ่านก่อนดูงาน • ไม่ต้องใช้ PIN • ไม่รับแต้ม</div>
                         </div>
                     </div>
                 </button>
